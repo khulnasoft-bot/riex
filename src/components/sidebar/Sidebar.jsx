@@ -1,148 +1,88 @@
-import React, { Component } from 'react'
-import "./sidebar.css"
+import React, { useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { SidebarData, SidebarDataAttack, SidebarDataBottom, SidebarDataDocumentation } from './SidebarData'
-import { Link } from "react-router-dom";
-import List from '@mui/material/List';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemText from '@mui/material/ListItemText';
-import Collapse from '@mui/material/Collapse';
-import { IoDocumentTextOutline } from 'react-icons/io5';
-import ExpandLess from '@mui/icons-material/ExpandLess';
-import ExpandMore from '@mui/icons-material/ExpandMore';
+import ExpandLess from '@mui/icons-material/ExpandLess'
+import ExpandMore from '@mui/icons-material/ExpandMore'
+import './sidebar.css'
 
+function NavigationLinks({ items, onNavigate }) {
+    const location = useLocation()
 
-class Sidebar extends Component {
-    constructor(props) {
-        super(props);
-        this.state = {
-            sidebarOpen: props.open,
-            listOpen: true,
-            anchorId: ''
-        }
-        this.handleClickList = this.handleClickList.bind(this)
-    }
-    showSidebar = () => {
-        this.setState({ sidebarOpen: !this.state.sidebarOpen });
-
-    }
-
-    componentWillReceiveProps(props) {
-        this.setState({ sidebarOpen: props.open })
-    }
-
-    handleClickList() {
-        this.setState({ listOpen: !this.state.listOpen });
-
-    }
-
-
-    scrollToDiv = (e) => {
-    
-        document.getElementById(e.split("#")[1]).scrollIntoView({ behavior: "smooth" });
-        
-    }
-
-
-    render() {
-        return (
-            <div className={this.state.sidebarOpen ? 'sidebar active' : 'sidebar'} id="sidebar-wrapper">
-                <div className="sidebarWrapper" >
-                    <div className="sidebarMenu">
-                        <List
-                            sx={{ width: '100%', bgcolor: 'transparent' }}
-                            component="nav"
-                            aria-labelledby="nested-list-subheader"
-
-                        >
-
-
-
-                            {SidebarData.map((item, index) => {
-                                return <Link style={{ color: 'inherit', textDecoration: 'inherit' }} to={item.path}>
-                                    <ListItemButton>
-                                        <ListItemIcon>
-                                            {item.icon}
-                                        </ListItemIcon>
-                                        <ListItemText primary={item.title} />
-                                    </ListItemButton>
-                                </Link>
-
-
-                            })}
-
-                            {SidebarDataAttack.map((item, index) => {
-                                return <Link style={{ color: 'inherit', textDecoration: 'inherit' }} to={item.path}>
-                                    <ListItemButton>
-                                        <ListItemIcon>
-                                            {item.icon}
-                                        </ListItemIcon>
-                                        <ListItemText primary={item.title} />
-                                    </ListItemButton>
-                                </Link>
-
-
-                            })}
-
-                            {SidebarDataBottom.map((item, index) => {
-                                return <Link style={{ color: 'inherit', textDecoration: 'inherit' }} to={item.path}>
-                                    <ListItemButton>
-                                        <ListItemIcon>
-                                            {item.icon}
-                                        </ListItemIcon>
-                                        <ListItemText primary={item.title} />
-                                    </ListItemButton>
-                                </Link>
-
-
-                            })}
-
-
-
-                            <ListItemButton onClick={this.handleClickList}>
-                                <ListItemIcon>
-                                    <IoDocumentTextOutline />
-                                </ListItemIcon>
-                                <ListItemText primary="Documentation" />
-                                {this.state.listOpen ? <ExpandLess /> : <ExpandMore />}
-                            </ListItemButton>
-                            <Collapse in={this.state.listOpen} timeout="auto" unmountOnExit>
-                                <List component="div" disablePadding>
-                                    {SidebarDataDocumentation.map((item, index) => {
-                                        return <Link style={{ color: 'inherit', textDecoration: 'inherit' }} to={{
-                                            pathname: item.path,
-                                            hash: item.hash,
-                                            state: { fromDashboard: true }
-                                        }} onClick={e => {this.scrollToDiv(item.hash)}} >
-                                            <ListItemButton sx={{ pl: 4 }} >
-                                                <ListItemIcon>
-                                                    {item.icon}
-                                                </ListItemIcon>
-                                                <ListItemText primary={item.title} />
-                                            </ListItemButton>
-                                        </Link>
-
-
-                                    })}
-
-                                </List>
-                            </Collapse>
-
-
-
-
-
-
-                        </List>
-
-
-
-                    </div>
-                </div>
-            </div>
-        )
-    }
-
+    return items.map((item) => (
+        <NavLink
+            key={`${item.path}${item.hash || ''}`}
+            to={item.hash ? { pathname: item.path, hash: item.hash } : item.path}
+            end={item.path === '/'}
+            className={({ isActive }) => {
+                const isSelected = item.hash
+                    ? location.pathname === item.path && location.hash === item.hash
+                    : isActive
+                return `sidebarLink${isSelected ? ' active' : ''}`
+            }}
+            onClick={() => {
+                onNavigate()
+                if (item.hash) {
+                    window.setTimeout(() => {
+                        document.getElementById(item.hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                    }, 80)
+                }
+            }}
+        >
+            <span className="sidebarLinkIcon" aria-hidden="true">{item.icon}</span>
+            <span>{item.title}</span>
+        </NavLink>
+    ))
 }
 
-export default Sidebar;
+export default function Sidebar({ open, onClose = () => {} }) {
+    const [documentationOpen, setDocumentationOpen] = useState(true)
+
+    return (
+        <>
+            {open && (
+                <button
+                    className="sidebarBackdrop"
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Close navigation menu"
+                    tabIndex={-1}
+                />
+            )}
+            <aside
+                className={`sidebar${open ? ' active' : ''}`}
+                id="sidebar-wrapper"
+                aria-label="Main navigation"
+                aria-hidden={!open}
+            >
+                <div className="sidebarWrapper">
+                    <Link className="sidebarHomeLink" to="/" onClick={onClose}>Workspace</Link>
+                    <div className="sidebarSectionLabel">Explore</div>
+                    <nav className="sidebarMenu">
+                        <NavigationLinks items={SidebarData} onNavigate={onClose} />
+                        <NavigationLinks items={SidebarDataAttack} onNavigate={onClose} />
+                        <NavigationLinks items={SidebarDataBottom} onNavigate={onClose} />
+                        <button
+                            className="sidebarSectionToggle"
+                            type="button"
+                            onClick={() => setDocumentationOpen((value) => !value)}
+                            aria-expanded={documentationOpen}
+                        >
+                            <span className="sidebarLinkIcon" aria-hidden="true">{SidebarDataDocumentation[0]?.icon}</span>
+                            <span>Documentation</span>
+                            {documentationOpen ? <ExpandLess aria-hidden="true" /> : <ExpandMore aria-hidden="true" />}
+                        </button>
+                        {documentationOpen && (
+                            <div className="sidebarSubnav">
+                                <NavigationLinks items={SidebarDataDocumentation} onNavigate={onClose} />
+                            </div>
+                        )}
+                    </nav>
+                    <div className="sidebarNote">
+                        <span className="sidebarNoteLabel">A field guide to risk</span>
+                        <p>Explore attack paths, safeguards, and the evidence behind them.</p>
+                    </div>
+                </div>
+            </aside>
+        </>
+    )
+}

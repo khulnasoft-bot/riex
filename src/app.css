@@ -1,4 +1,81 @@
-.container{
-    display: flex;
+* {
+  box-sizing: border-box;
 }
 
+:root {
+  --color-brand: #0B6F68;
+  --color-canvas: #F3F7F6;
+  --color-surface: #FFFFFF;
+  --color-ink: #172B32;
+  --color-muted: #64767C;
+  --font-sans: 'Source Sans 3', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --radius-card: 16px;
+  --shadow-card: 0 12px 36px rgba(23, 43, 50, 0.07);
+}
+
+html {
+  min-width: 320px;
+  background: var(--color-canvas);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--color-ink);
+  background: var(--color-canvas);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: var(--color-brand);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid rgba(11, 111, 104, 0.36);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--color-surface);
+  background: var(--color-brand);
+}
+
+.App {
+  min-height: 100vh;
+}
+
+.container,
+.documContainer {
+  display: flex;
+  min-height: 100vh;
+}
+
+.home {
+  min-height: 100vh;
+}
+
+.home > .container:not(.homeShell),
+.home > .documContainer {
+  padding-top: 68px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
