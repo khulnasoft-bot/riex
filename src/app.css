@@ -8,6 +8,11 @@
   --color-surface: #FFFFFF;
   --color-ink: #172B32;
   --color-muted: #64767C;
+  --color-border: rgba(23, 43, 50, 0.12);
+  --color-border-subtle: rgba(23, 43, 50, 0.08);
+  --color-brand-subtle: rgba(11, 111, 104, 0.07);
+  --color-row-hover: rgba(11, 111, 104, 0.04);
+  --shadow-table: 0 8px 24px rgba(23, 43, 50, 0.05);
   --font-sans: 'Source Sans 3', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
   --radius-card: 16px;

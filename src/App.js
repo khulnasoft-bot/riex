@@ -35,9 +35,45 @@ const theme = createTheme({
         root: { backgroundImage: 'none' },
       },
     },
+    MuiTableContainer: {
+      styleOverrides: {
+        root: {
+          border: '1px solid var(--color-border)',
+          borderRadius: 'var(--radius-card)',
+          boxShadow: 'var(--shadow-table)',
+        },
+      },
+    },
+    MuiTableHead: {
+      styleOverrides: {
+        root: { backgroundColor: 'var(--color-brand-subtle)' },
+      },
+    },
+    MuiTableRow: {
+      styleOverrides: {
+        root: {
+          '&:hover': { backgroundColor: 'var(--color-row-hover)' },
+        },
+      },
+    },
     MuiTableCell: {
       styleOverrides: {
-        head: { color: '#64767C', fontWeight: 600 },
+        root: {
+          color: 'var(--color-ink)',
+          borderBottom: '1px solid var(--color-border-subtle)',
+          lineHeight: 1.5,
+        },
+        head: { color: 'var(--color-muted)', fontWeight: 600 },
+      },
+    },
+    MuiTableSortLabel: {
+      styleOverrides: {
+        root: {
+          color: 'var(--color-muted)',
+          '&:hover': { color: 'var(--color-brand)' },
+          '&.Mui-active': { color: 'var(--color-brand)' },
+        },
+        icon: { color: 'inherit' },
       },
     },
   },
