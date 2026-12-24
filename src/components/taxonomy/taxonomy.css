@@ -4,7 +4,7 @@
 }
 
 div.custom-container {
-    background-color: white;
+    background-color: var(--color-surface);
     display: flex;
     width: 100%;
     height: 100vh;
@@ -13,8 +13,8 @@ div.custom-container {
 }
 
 .node circle {
-    fill: white;
-    stroke: darkblue;
+    fill: var(--color-surface);
+    stroke: var(--color-brand);
     stroke-width: 2px;
 }
 
@@ -22,8 +22,7 @@ div.custom-container {
     font-size: 11px;
     font-family: 'Source Sans 3',
         sans-serif;
-    background-color: black;
-    fill: black;
+    fill: var(--color-ink);
 }
 
 .node {
@@ -32,7 +31,7 @@ div.custom-container {
 
 path.link {
     fill: none;
-    stroke: lightgrey;
+    stroke: rgba(23, 43, 50, 0.24);
     stroke-width: 1.5px;
 }
 
@@ -76,11 +75,11 @@ path.link {
 
 .featuredSub {
     font-size: 15px;
-    color: gray;
+    color: var(--color-muted);
 }
 
 .safeguardsLink a.active,
 .safeguardsLink a:hover {
     text-decoration: none;
-    background-color: rgb(114, 214, 152);
+    background-color: rgba(11, 111, 104, 0.09);
 }
