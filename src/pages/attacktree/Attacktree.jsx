@@ -19,18 +19,7 @@ class Attacktree extends Component {
 
 
     handleClick() {
-        this.setState({ sidebarOpen: !this.state.sidebarOpen });
-        if(!this.state.sidebarOpen){
-            document.getElementById('taxonomyDiv').style.marginLeft = "300px"
-            document.getElementById('taxonomyDiv').style.width = "80%"
-            document.getElementById('featuredContainer').style.width = "88%"
-            
-        }else{
-            document.getElementById('taxonomyDiv').style.marginLeft = "0px"
-            document.getElementById('taxonomyDiv').style.width = "100%"
-            document.getElementById('featuredContainer').style.width = "100%"
-            
-        }
+        this.setState((state) => ({ sidebarOpen: !state.sidebarOpen }));
     }
 
     render() {
@@ -40,7 +29,7 @@ class Attacktree extends Component {
                 <Topbar handleClickTopbar={this.handleClick} sidebarState={this.state.sidebarOpen}/>
 
                 <div className="container">
-                    <Sidebar open={this.state.sidebarOpen} />
+                    <Sidebar open={this.state.sidebarOpen} onClose={this.handleClick} />
                     <Taxonomy data={attacktreedata} />
                 </div>
             </div>
