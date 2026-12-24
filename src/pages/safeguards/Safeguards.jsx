@@ -196,16 +196,8 @@ class Safeguards extends Component {
 
 
     // Handler for the opening of the sidebar
-    handleClick() { 
-        this.setState({ sidebarOpen: !this.state.sidebarOpen });
-        if (!this.state.sidebarOpen) {
-            document.getElementById('tableWrapperDiv').style.marginLeft = "310px"
-
-        } else {
-            document.getElementById('tableWrapperDiv').style.marginLeft = "10px"
-
-        }
-
+    handleClick() {
+        this.setState((state) => ({ sidebarOpen: !state.sidebarOpen }));
     }
 
 
@@ -213,10 +205,10 @@ class Safeguards extends Component {
         
         return (
             <div className="home">
-                <Topbar handleClickTopbar={this.handleClick} />
+                <Topbar handleClickTopbar={this.handleClick} sidebarState={this.state.sidebarOpen} />
 
                 <div className="container">
-                    <Sidebar open={this.state.sidebarOpen} />
+                    <Sidebar open={this.state.sidebarOpen} onClose={this.handleClick} />
                     <div className="tableWrapper" id="tableWrapperDiv" >
                     <Box sx={{width: '65%', maxWidth: "65%", display: "block", marginLeft: 'auto', marginRight: "auto", marginTop:"2%" }}>
                     <Typography variant="h2" gutterBottom component="div">Safeguards List</Typography>

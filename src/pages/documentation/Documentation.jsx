@@ -28,14 +28,7 @@ class Documentation extends Component {
 
 
     handleClick() {
-        this.setState({ sidebarOpen: !this.state.sidebarOpen });
-        if (!this.state.sidebarOpen) {
-            document.getElementById('tableWrapperDiv').style.marginLeft = "310px"
-
-        } else {
-            document.getElementById('tableWrapperDiv').style.marginLeft = "10px"
-
-        }
+        this.setState((state) => ({ sidebarOpen: !state.sidebarOpen }));
     }
 
     scrollToDiv = () => {
@@ -73,7 +66,7 @@ class Documentation extends Component {
                 <Topbar handleClickTopbar={this.handleClick} sidebarState={this.state.sidebarOpen} />
 
                 <div className="documContainer">
-                    <Sidebar open={this.state.sidebarOpen} />
+                    <Sidebar open={this.state.sidebarOpen} onClose={this.handleClick} />
                     <div className="tableWrapper" id="tableWrapperDiv" >
 
                         <Box sx={{ width: '50%', maxWidth: "50%", display: "block", marginLeft: 'auto', marginRight: "auto", }}>
